@@ -1,0 +1,31 @@
+<div class="flex flex-col min-h-screen">
+  <header class="bg-white shadow-md sticky top-0 z-10">
+    <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <a routerLink="/" class="text-2xl font-bold text-blue-600 hover:text-blue-800 transition-colors">
+            DealScout Blog
+          </a>
+        </div>
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-4">
+            <a routerLink="/" routerLinkActive="text-blue-600 border-b-2 border-blue-600" [routerLinkActiveOptions]="{exact: true}" class="text-gray-500 hover:text-blue-600 px-3 py-2 text-sm font-medium">Home</a>
+            <a routerLink="/offers" routerLinkActive="text-blue-600 border-b-2 border-blue-600" class="text-gray-500 hover:text-blue-600 px-3 py-2 text-sm font-medium">Offers</a>
+            <a routerLink="/about" routerLinkActive="text-blue-600 border-b-2 border-blue-600" class="text-gray-500 hover:text-blue-600 px-3 py-2 text-sm font-medium">About</a>
+            <a routerLink="/contact" routerLinkActive="text-blue-600 border-b-2 border-blue-600" class="text-gray-500 hover:text-blue-600 px-3 py-2 text-sm font-medium">Contact</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow container mx-auto p-4 sm:p-6 lg:p-8">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="bg-slate-800 text-white mt-8">
+    <div class="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center">
+      <p>&copy; {{ year }} DealScout Blog – All rights reserved</p>
+    </div>
+  </footer>
+</div>

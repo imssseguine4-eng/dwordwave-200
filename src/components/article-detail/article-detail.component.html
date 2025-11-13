@@ -1,0 +1,29 @@
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+  @if (article(); as currentArticle) {
+    <div class="lg:col-span-2">
+      <article class="bg-white p-6 sm:p-8 rounded-lg shadow-md">
+        <header class="border-b-2 border-slate-100 pb-4 mb-6">
+          <h1 class="text-3xl sm:text-4xl font-bold text-slate-800 leading-tight">{{ currentArticle.title }}</h1>
+          <div class="text-sm text-slate-500 mt-3">
+            <span>Published on {{ currentArticle.publishDate }}</span> | 
+            <span class="font-medium text-blue-500">{{ currentArticle.category }}</span>
+          </div>
+        </header>
+        
+        <div class="prose lg:prose-lg max-w-none text-slate-700" [innerHTML]="currentArticle.content"></div>
+
+        <div class="mt-8 pt-4 border-t border-slate-200">
+           <a routerLink="/" class="font-semibold text-blue-600 hover:text-blue-800 transition-colors">&larr; Back to Home</a>
+        </div>
+      </article>
+    </div>
+  } @else {
+    <div class="lg:col-span-2">
+      <p class="text-center text-slate-500">Loading article...</p>
+    </div>
+  }
+
+  <aside class="lg:col-span-1">
+    <app-sidebar [articles]="recentArticles()" title="Recent Articles"></app-sidebar>
+  </aside>
+</div>
